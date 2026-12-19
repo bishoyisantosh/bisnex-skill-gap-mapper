@@ -1,0 +1,4 @@
+"use strict";
+function skills(s){let m=new Map();for(let v of s.split(/\r?\n|,/)){let label=v.trim();if(label){let key=label.toLowerCase().replace(/\s+/g," ");if(!m.has(key))m.set(key,label);}}return m;}
+function gap(owned,required,preferred){let have=skills(owned),req=skills(required),pref=skills(preferred);if(!req.size&&!pref.size)throw Error("Add at least one role skill.");let items=[];for(let [key,label] of req)items.push({label,type:"Required",matched:have.has(key)});for(let [key,label] of pref)if(!req.has(key))items.push({label,type:"Preferred",matched:have.has(key)});let total=items.filter(i=>i.type==="Required").length,matched=items.filter(i=>i.type==="Required"&&i.matched).length;return {items:items.sort((a,b)=>Number(a.matched)-Number(b.matched)||Number(a.type!=="Required")-Number(b.type!=="Required")),total,matched,coverage:total?Math.round(matched/total*100):null};}
+if(typeof module!=="undefined"&&module.exports)module.exports={skills,gap};
